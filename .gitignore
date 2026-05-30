@@ -1,0 +1,19 @@
+# Python Artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Node / React
+node_modules/
+dist/
+.DS_Store
+
+# Environments
+.env
+.venv
+env/
+venv/
+
+# Local Database (If any SQLite leftovers exist)
+*.db
+*.sqlite3

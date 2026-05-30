@@ -59,14 +59,9 @@ manager = ConnectionManager()
 
 @app.on_event("startup")
 async def on_startup():
-    """Runs automatically when the server boots up to initialize Postgres tables."""
     await init_db()
 
 async def save_telemetry_background(payload: dict):
-    """
-    Asynchronously extracts drone data and saves it to PostgreSQL.
-    Runs entirely in the background without blocking the live broadcast loop.
-    """
     try:
         timestamp_str = payload.get("timestamp", "").replace("Z", "+00:00")
         dt_timestamp = datetime.fromisoformat(timestamp_str)
@@ -95,10 +90,6 @@ async def save_telemetry_background(payload: dict):
 
 @app.websocket("/ws/telemetry")
 async def websocket_endpoint(websocket: WebSocket):
-    """
-    The master real-time pipe. Receives telemetry + heatmap data from the 
-    simulator and flashes it to all connected React map screens.
-    """
     global latest_drones_state
     await manager.connect(websocket)
     try:
@@ -118,7 +109,6 @@ async def websocket_endpoint(websocket: WebSocket):
 
 @app.get("/api/heatmap")
 async def get_heatmap_legacy():
-    """Fallback REST endpoint for fetching the current drone states."""
     return {"drones": latest_drones_state}
 
 if __name__ == "__main__":
